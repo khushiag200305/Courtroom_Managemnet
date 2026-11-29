@@ -105,7 +105,7 @@ public class CourtroomsController {
         roomNo.setPromptText("5");
         TextField name = form.add("Court name", new TextField(isNew ? "" : existing.getName()));
         name.setPromptText("Additional Civil Court");
-        form.addNote("Assign a judge to the room from the Judges screen.");
+        form.addNote("Choose the presiding judge on the Allot courtrooms screen.");
 
         if (form.showAndSave(() -> {
             Courtroom room = isNew ? new Courtroom() : existing;

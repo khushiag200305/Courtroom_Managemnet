@@ -34,6 +34,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Registrar screen for managing judge or lawyer accounts (users.fxml).
@@ -144,7 +146,15 @@ public class UsersController {
             designation.setText(isNew ? "" : ((Judge) existing).getDesignation());
             designation.setPromptText("Civil Judge (Senior Division)");
             form.add("Designation", designation);
-            room.getItems().setAll(courtroomService.findActive());
+            // Courtrooms already presided over by another judge are left out
+            Set<Integer> taken = userService.findByRole(Role.JUDGE).stream()
+                    .map(u -> (Judge) u)
+                    .filter(Judge::hasCourtroom)
+                    .filter(j -> isNew || j.getId() != existing.getId())
+                    .map(Judge::getCourtroomId)
+                    .collect(Collectors.toSet());
+            room.getItems().setAll(courtroomService.findActive().stream()
+                    .filter(r -> !taken.contains(r.getId())).toList());
             room.setPromptText("Not assigned");
             room.setMaxWidth(Double.MAX_VALUE);
             if (!isNew && ((Judge) existing).hasCourtroom()) {
@@ -152,7 +162,13 @@ public class UsersController {
                         .findFirst().ifPresent(room::setValue);
             }
             form.add("Courtroom", room);
-            form.addNote("Each courtroom can have only one judge.");
+            if (isNew) {
+                form.addNote("Only free courtrooms are listed. A courtroom has one judge at a time.");
+            } else {
+                room.setDisable(true);
+                form.addNote("To move this judge to another courtroom, use Allot courtrooms, "
+                        + "so the courtroom's cases move with it.");
+            }
         } else {
             barId.setText(isNew ? "" : ((Lawyer) existing).getBarId());
             barId.setPromptText("PB/1021/2014");

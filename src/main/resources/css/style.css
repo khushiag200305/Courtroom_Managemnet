@@ -1089,3 +1089,9 @@
 .row-action:hover {
     -fx-background-color: -slate-2;
 }
+
+/* Allot courtrooms: rows whose judge has been changed but not saved yet */
+.list-row.row-changed {
+    -fx-background-color: #fff0f1;
+    -fx-border-color: transparent transparent #ffb2b6 transparent;
+}

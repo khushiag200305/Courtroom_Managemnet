@@ -6,7 +6,7 @@
 --
 --  Login accounts (username / password):
 --    Registrar : registrar / admin123
---    Judges    : judge1 ... judge4 / judge123
+--    Judges    : judge1 ... judge5 / judge123   (judge5 has no courtroom yet)
 --    Lawyers   : lawyer1 ... lawyer8 / lawyer123
 -- =====================================================================
 USE courtroom_db;
@@ -24,6 +24,7 @@ INSERT INTO users (id, name, username, password_hash, role, email, phone) VALUES
     (3, 'Justice Priya Sharma', 'judge2', 'pLlmlF5feQDEZJzgaDE73g==$MrTlh5ymWEwDWnNHMAqFa71/HX620njq3hJIgmaozKU=', 'JUDGE', 'judge2@court.gov.in', '9876500003'),
     (4, 'Justice R. S. Gill', 'judge3', 'pLlmlF5feQDEZJzgaDE73g==$MrTlh5ymWEwDWnNHMAqFa71/HX620njq3hJIgmaozKU=', 'JUDGE', 'judge3@court.gov.in', '9876500004'),
     (5, 'Justice Meera Kapoor', 'judge4', 'pLlmlF5feQDEZJzgaDE73g==$MrTlh5ymWEwDWnNHMAqFa71/HX620njq3hJIgmaozKU=', 'JUDGE', 'judge4@court.gov.in', '9876500005'),
+    (14, 'Justice Harjeet Brar', 'judge5', 'pLlmlF5feQDEZJzgaDE73g==$MrTlh5ymWEwDWnNHMAqFa71/HX620njq3hJIgmaozKU=', 'JUDGE', 'judge5@court.gov.in', '9876500014'),
     (6, 'Adv. Neha Verma', 'lawyer1', 'VK/8kbCwmS6duIlLkV/vsQ==$C0Vj0QaKPgAbWQJmp5NDJo2zjX05NmPMUmVpKCKdYi4=', 'LAWYER', 'neha.verma@gmail.com', '9812300006'),
     (7, 'Adv. Arjun Singh', 'lawyer2', 'VK/8kbCwmS6duIlLkV/vsQ==$C0Vj0QaKPgAbWQJmp5NDJo2zjX05NmPMUmVpKCKdYi4=', 'LAWYER', 'arjun.singh@gmail.com', '9812300007'),
     (8, 'Adv. Kavita Bansal', 'lawyer3', 'VK/8kbCwmS6duIlLkV/vsQ==$C0Vj0QaKPgAbWQJmp5NDJo2zjX05NmPMUmVpKCKdYi4=', 'LAWYER', 'kavita.bansal@gmail.com', '9812300008'),
@@ -37,7 +38,8 @@ INSERT INTO judges (user_id, designation, courtroom_id) VALUES
     (2, 'Civil Judge (Senior Division)', 1),
     (3, 'Additional Sessions Judge', 2),
     (4, 'Principal Judge, Family Court', 3),
-    (5, 'Civil Judge (Junior Division)', 4);
+    (5, 'Civil Judge (Junior Division)', 4),
+    (14, 'Additional Civil Judge', NULL);
 
 INSERT INTO lawyers (user_id, bar_id) VALUES
     (6, 'PB/1021/2014'),

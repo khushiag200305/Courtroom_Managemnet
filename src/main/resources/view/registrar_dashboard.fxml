@@ -63,6 +63,9 @@
             <Button fx:id="courtroomsButton" text="Courtrooms" styleClass="nav-button" maxWidth="Infinity" onAction="#openCourtrooms">
                 <graphic><FontIcon iconLiteral="mdi2b-bank-outline" iconSize="18"/></graphic>
             </Button>
+            <Button fx:id="allocationButton" text="Allot courtrooms" styleClass="nav-button" maxWidth="Infinity" onAction="#openAllocation">
+                <graphic><FontIcon iconLiteral="fth-shuffle" iconSize="17"/></graphic>
+            </Button>
             <Button fx:id="reportsButton" text="Reports" styleClass="nav-button" maxWidth="Infinity" onAction="#openReports">
                 <graphic><FontIcon iconLiteral="fth-bar-chart-2" iconSize="17"/></graphic>
             </Button>

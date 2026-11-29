@@ -57,6 +57,7 @@ flowchart LR
 - Dashboard: pending cases, today's hearings, scrutiny queue, courtroom use, cases by type
 - **Judges / Lawyers**: live search, filters, add/edit with validation, reset password, activate/deactivate, CSV import of lawyers
 - **Courtrooms**: add, edit, close/reopen, presiding judge, today's load
+- **Allot courtrooms**: choose which judge presides in each courtroom (one judge per courtroom at a time, any number of judges in the pool). Choosing a judge who already has a room moves them; the courtroom keeps its cases, so pending cases and upcoming hearings move to the new judge in one transaction. A courtroom with pending work cannot be left without a judge
 - **Scrutiny**: review a filing with its parties and documents, then register it (automatic case number such as `CS/101/2026`, judge, first hearing in a free slot) or return it with the defects
 - **Hearings**: diary with filters; list, move or cancel hearings. Every booking is checked so that no judge, courtroom or lawyer is double-booked, and Sundays, holidays and full courtrooms are refused
 - **Cause list**: any day and courtroom, exported as a printable text file or CSV
@@ -89,7 +90,7 @@ flowchart LR
 | | Build tool | Maven (`pom.xml`) with JavaFX, Ikonli, MySQL driver and JUnit |
 | **2** | Exception hierarchy, custom exceptions | `ValidationException` ← `ScheduleConflictException`, `InvalidStatusTransitionException`; `AuthenticationException` (checked); `DataAccessException` (unchecked, wraps `SQLException`) |
 | | ArrayList / LinkedHashMap / TreeMap / EnumMap | DAO results; cause list grouped by room; hearings per day; counts per status |
-| | **HashSet** | `ScheduleRules` – clash detection with keys like `J2@10:30` |
+| | **HashSet** | `ScheduleRules` – clash detection with keys like `J2@10:30`; `AllocationRules` – a judge chosen for two courtrooms |
 | | **HashMap** | judge per courtroom, case counts per type |
 | | **Iterator** | `UserService.importLawyers()` removes blank and header lines while looping |
 | | **Comparator** | `CauseListService.BY_ROOM_THEN_TIME`, `DashboardDaoImpl` hearing order, sorting users by name |
@@ -103,7 +104,7 @@ flowchart LR
 | | Properties files | `db.properties`, `app.properties`, optional `db.local.properties` read by `AppConfig` |
 | **4** | JDBC architecture | `DBConnection` → `DriverManager` → MySQL Connector/J |
 | | INSERT / UPDATE / DELETE / SELECT | all DAO classes, always with `PreparedStatement` and `ResultSet` |
-| | **Transactions** | `DBConnection.inTransaction()`: registering a case (case + first hearing), recording an order (order + hearing + case + next hearing), filing (case + parties + documents), saving a judge (users + judges) |
+| | **Transactions** | `DBConnection.inTransaction()`: registering a case (case + first hearing), recording an order (order + hearing + case + next hearing), filing (case + parties + documents), saving a judge (users + judges), re-allotting courtrooms (judges + cases + hearings) |
 | | **DAO pattern** | interfaces in `dao`, JDBC code in `dao.impl`; controllers never contain SQL |
 | **5** | Application lifecycle | `Main.init()` (config, database check), `start()`, `stop()` |
 | | Stage, Scene, Scene Graph | `SceneManager` switches scenes in one stage; `CourthouseGraphic` draws with shapes |
@@ -202,10 +203,11 @@ The sample data uses dates relative to the day you load it, so re-run both SQL s
 | Role | Username | Password |
 |---|---|---|
 | Registrar | `registrar` | `admin123` |
-| Judge | `judge1` … `judge4` (one per courtroom) | `judge123` |
+| Judge | `judge1` … `judge4` (one per courtroom), `judge5` (no courtroom yet) | `judge123` |
 | Lawyer | `lawyer1` … `lawyer8` | `lawyer123` |
 
 - 44 cases at every stage, about 100 hearings with orders, hearings listed for today in all four courtrooms
+- Try **Allot courtrooms**: give `judge5` (Justice Harjeet Brar) a courtroom, or swap two judges, and see the cases move
 - Try the public look-up with case number `CS/101/2026`
 - Try **Lawyers → Import from CSV** with `database/sample-lawyers-import.csv` (the last line is deliberately invalid, to show the error report)
 - Sample documents open `database/sample-documents/sample-petition.pdf`
@@ -218,7 +220,7 @@ Files the app creates while running (all ignored by Git): `logs/court.log`, `doc
 mvn test
 ```
 
-30 JUnit tests cover clash detection and scheduling rules, case status transitions, case numbering, input validation, password hashing, the court clock, byte-stream copying, CSV quoting and the serialization round trip of the case archive.
+36 JUnit tests cover clash detection and scheduling rules, courtroom allocation rules, case status transitions, case numbering, input validation, password hashing, the court clock, byte-stream copying, CSV quoting and the serialization round trip of the case archive.
 
 ## Limitations and future scope
 
@@ -228,7 +230,7 @@ The project models the core workflow of a single district court. A production co
 |---|---|---|
 | Cause list | Fixed 30-minute time slots, up to 12 cases per courtroom per day | 40–100+ cases per court listed by item number, called in turn, with the purpose of each hearing |
 | Advocates | One lawyer per case (the one who filed it) | Advocates for both sides, several per party, change of advocate, party in person |
-| Judges and courtrooms | One judge permanently in one courtroom | Division and full benches, link judges during leave, transfers, vacation benches, shared rooms |
+| Judges and courtrooms | One judge per courtroom at a time; the Registrar re-allots courtrooms and cases follow the courtroom | Division and full benches, link judges during leave, dated transfer orders, vacation benches, shared rooms |
 | Case structure | One sequence of hearings per case | Interim applications (bail, stay, injunction) with their own orders; connected cases heard together |
 | Notices and attendance | Not tracked | Service of notice and summons, attendance at each hearing, ex parte proceedings |
 | Deployment | Desktop app for one computer at a time | Web-based, central server, many users at once, database-level locking |

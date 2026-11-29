@@ -39,6 +39,7 @@ public class RegistrarDashboardController extends DashboardController {
     @FXML private Button lawyersButton;
     @FXML private Button courtroomsButton;
     @FXML private Button reportsButton;
+    @FXML private Button allocationButton;
     @FXML private Label pendingValue;
     @FXML private Label pendingTrend;
     @FXML private Label hearingsValue;
@@ -119,6 +120,11 @@ public class RegistrarDashboardController extends DashboardController {
     @FXML
     private void openCourtrooms() {
         loadContent("courtrooms.fxml", courtroomsButton);
+    }
+
+    @FXML
+    private void openAllocation() {
+        loadContent("allocation.fxml", allocationButton);
     }
 
     @FXML

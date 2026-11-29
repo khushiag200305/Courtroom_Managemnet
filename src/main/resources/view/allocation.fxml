@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- Registrar decides which judge presides in which courtroom -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.court.controller.AllocationController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="18">
+        <padding><Insets top="28" right="32" bottom="32" left="32"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <VBox spacing="3">
+                <Label text="Allot courtrooms" styleClass="page-title"/>
+                <Label text="Choose which judge presides in each courtroom. One judge per courtroom at a time."
+                       styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Undo changes" styleClass="secondary-button" onAction="#handleReset">
+                <graphic><FontIcon iconLiteral="fth-rotate-ccw" iconSize="15"/></graphic>
+            </Button>
+            <Button fx:id="saveButton" text="Save allocation" styleClass="primary-button" onAction="#handleSave">
+                <graphic><FontIcon iconLiteral="fth-check" iconSize="15"/></graphic>
+            </Button>
+        </HBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <HBox styleClass="card-header">
+                    <Label text="Courtrooms" styleClass="card-title"/>
+                    <Label fx:id="changesChip" styleClass="chip,chip-neutral"/>
+                </HBox>
+                <Label text="Choosing a judge who already has a courtroom moves them here and leaves their old courtroom free."
+                       styleClass="card-subtitle" wrapText="true"/>
+                <VBox fx:id="roomRows"/>
+            </VBox>
+
+            <VBox styleClass="card" prefWidth="310" minWidth="280" maxWidth="330">
+                <VBox spacing="2">
+                    <Label text="Available judges" styleClass="card-title"/>
+                    <Label text="Active judges without a courtroom" styleClass="card-subtitle"/>
+                </VBox>
+                <VBox fx:id="availableBox"/>
+
+                <Label text="What happens when you save" styleClass="section-title">
+                    <VBox.margin><Insets top="10"/></VBox.margin>
+                </Label>
+                <Label wrapText="true" styleClass="body-text"
+                       text="A courtroom keeps its cases. The new judge takes over the courtroom's pending cases and its hearings from today onwards, and they appear on that judge's cause list."/>
+                <Label wrapText="true" styleClass="body-text"
+                       text="Past hearings and orders keep the judge who heard them."/>
+                <Label wrapText="true" styleClass="body-text"
+                       text="A courtroom with pending work cannot be left without a judge."/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>
