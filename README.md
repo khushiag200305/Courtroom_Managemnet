@@ -18,6 +18,7 @@ Mini-project for **UCS553 – Enterprise Web Application**.
 - [How to run](#how-to-run)
 - [Sample logins and data](#sample-logins-and-data)
 - [Tests](#tests)
+- [Limitations and future scope](#limitations-and-future-scope)
 
 ---
 
@@ -114,16 +115,17 @@ flowchart LR
 
 ## Tech stack
 
-| Part | Technology |
-|---|---|
-| Language | Java 21 |
-| User interface | JavaFX 21 (OpenJFX), FXML, CSS |
-| Icons | Ikonli (Feather and Material Design packs) |
-| Database | MySQL 8 |
-| Database access | JDBC with MySQL Connector/J, DAO pattern |
-| Build | Maven |
-| Logging | java.util.logging |
-| Tests | JUnit 5 |
+| Part | Technology | Version |
+|---|---|---|
+| Language | Java (JDK) | 21 |
+| User interface | JavaFX (OpenJFX), FXML, CSS | 21.0.5 |
+| Icons | Ikonli – Feather and Material Design packs | 12.3.1 |
+| Database | MySQL | 8 |
+| Database access | JDBC with MySQL Connector/J, DAO pattern | 8.4.0 |
+| Build | Maven, javafx-maven-plugin | 3.9+, 0.0.8 |
+| Logging | java.util.logging | built into Java |
+| Tests | JUnit | 5.10.2 |
+| Fonts | Inter (text), Source Serif 4 (headings) | optional, see below |
 
 ## Project structure
 
@@ -193,6 +195,8 @@ Tables: `users`, `judges`, `lawyers`, `courtrooms`, `cases`, `parties`, `hearing
 
 The sample data uses dates relative to the day you load it, so re-run both SQL scripts whenever you want fresh "today" hearings.
 
+**Fonts (optional):** the theme uses **Inter** and **Source Serif 4**, both free from [Google Fonts](https://fonts.google.com). Install them on your computer for the intended look; without them the app falls back to the system font and Georgia, and works the same.
+
 ## Sample logins and data
 
 | Role | Username | Password |
@@ -215,3 +219,22 @@ mvn test
 ```
 
 30 JUnit tests cover clash detection and scheduling rules, case status transitions, case numbering, input validation, password hashing, the court clock, byte-stream copying, CSV quoting and the serialization round trip of the case archive.
+
+## Limitations and future scope
+
+The project models the core workflow of a single district court. A production court system (such as India's eCourts Case Information System) would also need:
+
+| Area | Current project | Real-world system |
+|---|---|---|
+| Cause list | Fixed 30-minute time slots, up to 12 cases per courtroom per day | 40–100+ cases per court listed by item number, called in turn, with the purpose of each hearing |
+| Advocates | One lawyer per case (the one who filed it) | Advocates for both sides, several per party, change of advocate, party in person |
+| Judges and courtrooms | One judge permanently in one courtroom | Division and full benches, link judges during leave, transfers, vacation benches, shared rooms |
+| Case structure | One sequence of hearings per case | Interim applications (bail, stay, injunction) with their own orders; connected cases heard together |
+| Notices and attendance | Not tracked | Service of notice and summons, attendance at each hearing, ex parte proceedings |
+| Deployment | Desktop app for one computer at a time | Web-based, central server, many users at once, database-level locking |
+| Legal validity and security | Plain orders, salted SHA-256 passwords | Digitally signed orders, certified copies, bcrypt/Argon2, two-factor login, court staff roles |
+| Court hierarchy | Single court | Appeals, transfers between courts, links to the High Court |
+| Integrations | None | Unique CNR case number, National Judicial Data Grid, e-payment of court fees, SMS alerts, police and prison systems, video-conference hearings |
+| Other | English only; holidays from sample data; search by case number | Regional languages, court vacations, search by party, advocate or FIR, courtroom display boards, pendency-by-age reports |
+
+**Next improvements that fit the current design:** a database-level guard against double-booking, an advocate for the respondent, the purpose of each hearing on the cause list, link judges for judges on leave, and letting lawyers withdraw a filing before it is registered.
