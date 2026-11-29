@@ -57,7 +57,7 @@
 }
 
 .hero-watermark {
-    -fx-icon-color: rgba(255, 255, 255, 0.04);
+    -fx-icon-color: rgba(255, 255, 255, 0.07);
 }
 
 .hero-courthouse {
@@ -80,7 +80,7 @@
 }
 
 .brand-logo .ikonli-font-icon {
-    -fx-icon-color: -copper;
+    -fx-icon-color: -copper-light;
 }
 
 .brand-title {
@@ -242,7 +242,7 @@
 }
 
 .role-tab:selected .ikonli-font-icon {
-    -fx-icon-color: -copper;
+    -fx-icon-color: -copper-light;
 }
 
 /* Input with an icon on the left */
@@ -370,7 +370,7 @@
 }
 
 .primary-button .ikonli-font-icon {
-    -fx-icon-color: -copper;
+    -fx-icon-color: -copper-light;
 }
 
 .primary-button .progress-indicator {
@@ -444,7 +444,7 @@
 }
 
 .sidebar-logo .ikonli-font-icon {
-    -fx-icon-color: -copper;
+    -fx-icon-color: -copper-light;
 }
 
 .brand-name {
@@ -491,7 +491,7 @@
 }
 
 .nav-button.active .ikonli-font-icon {
-    -fx-icon-color: -copper;
+    -fx-icon-color: -copper-light;
 }
 
 .nav-badge {
@@ -686,7 +686,7 @@
 .tile-green  { -fx-background-color: #dcefe3; }
 .tile-purple { -fx-background-color: #ebe5f3; }
 
-.tile-navy .ikonli-font-icon   { -fx-icon-color: -copper; }
+.tile-navy .ikonli-font-icon   { -fx-icon-color: -copper-light; }
 .tile-gold .ikonli-font-icon   { -fx-icon-color: -copper-dark; }
 .tile-red .ikonli-font-icon    { -fx-icon-color: -red; }
 .tile-green .ikonli-font-icon  { -fx-icon-color: -green; }
