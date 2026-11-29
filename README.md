@@ -4,12 +4,15 @@ A desktop application built with **Java 21, JavaFX and MySQL (JDBC)** that runs 
 
 Mini-project for **UCS553 – Enterprise Web Application**.
 
+![Registrar dashboard](docs/screenshots/registrar-dashboard.png)
+
 ---
 
 ## Contents
 
 - [Who uses it](#who-uses-it)
 - [How a case moves through the system](#how-a-case-moves-through-the-system)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Syllabus coverage](#syllabus-coverage)
 - [Tech stack](#tech-stack)
@@ -45,6 +48,28 @@ flowchart LR
     E -- decided --> G[Disposed]
     F -- judgment delivered --> G
 ```
+
+## Screenshots
+
+**Login screen with the public case look-up:** anyone can check a case's stage, next hearing and courtroom without an account.
+
+![Login and public case status](docs/screenshots/login-case-status.png)
+
+**Registrar dashboard:** pending cases, today's hearings, the scrutiny queue and who is sitting in each courtroom.
+
+![Registrar dashboard](docs/screenshots/registrar-dashboard.png)
+
+**Allot courtrooms:** the Registrar chooses which judge presides in each courtroom, one judge per courtroom. Judges without a courtroom are listed on the right.
+
+![Allot courtrooms](docs/screenshots/allot-courtrooms.png)
+
+**Judge dashboard:** today's cause list, hearings in the coming week and judgments still to be delivered.
+
+![Judge dashboard](docs/screenshots/judge-dashboard.png)
+
+**Record order:** from the cause list the judge writes the order, picks the outcome and chooses the next date. Only slots where the judge, courtroom and lawyer are all free are offered.
+
+![Record order](docs/screenshots/judge-record-order.png)
 
 ## Features
 
