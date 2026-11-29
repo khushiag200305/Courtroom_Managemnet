@@ -231,7 +231,7 @@ The sample data uses dates relative to the day you load it, so re-run both SQL s
 | Judge | `judge1` … `judge4` (one per courtroom), `judge5` (no courtroom yet) | `judge123` |
 | Lawyer | `lawyer1` … `lawyer8` | `lawyer123` |
 
-- 44 cases at every stage, about 100 hearings with orders, hearings listed for today in all four courtrooms
+- 56 cases at every stage and about 125 hearings with orders: hearings listed for today in all four courtrooms, and more spread over the next three weeks (never on a Sunday), so every judge's calendar has work in it
 - Try **Allot courtrooms**: give `judge5` (Justice Harjeet Brar) a courtroom, or swap two judges, and see the cases move
 - Try the public look-up with case number `CS/101/2026`
 - Try **Lawyers → Import from CSV** with `database/sample-lawyers-import.csv` (the last line is deliberately invalid, to show the error report)
